@@ -551,6 +551,36 @@
         }
     }
 
+    /* Podsekcja (obiekt zagnieżdżony w innym obiekcie, np. config.categories) – wyraźnie oddzielona od sąsiednich pól */
+    & .object-widget:not(.root-widget) > .block-content > .object-widget {
+        border: 1px solid #c4c4c4;
+        border-radius: 0.25rem;
+        background-color: #f7f7f7;
+        padding-bottom: 0.5rem;
+        margin: 0.25rem 0;
+
+        & > .block-title {
+            background-color: #dedede;
+            font-size: 0.9rem;
+        }
+    }
+
+    & .array-widget.accordion-empty {
+        display: none;
+    }
+
+    /* Zagnieżdżony akordeon (np. zadania wewnątrz planszy) – lżejszy nagłówek */
+    & .array-widget.accordion .array-widget.accordion > .block-content > .item > .accordion-header {
+        background-color: #d6d6d6;
+        font-weight: normal;
+        padding: 0.35rem 0.75rem;
+
+        &:hover,
+        &:focus-visible {
+            background-color: #c4d7e6;
+        }
+    }
+
     & .root-widget {
         padding-top: 0.5rem;
         padding-bottom: 0.5rem;

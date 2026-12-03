@@ -92,6 +92,11 @@ export class ArrayWidget extends Widget {
             });
         }
 
+        // Pusty akordeon bez możliwości dodawania elementów nie ma czego pokazać – ukrywamy go w całości.
+        if (this._accordion && !this._editable && this._items.length === 0) {
+            this.class("accordion-empty");
+        }
+
         if (this._editable) {
             create(this, "div")
                 .class("actions")

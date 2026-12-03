@@ -100,6 +100,9 @@ export class ObjectWidget extends Widget {
                 const dataObj = this._data[key] || null;
                 if (dataObj !== null && typeof dataObj === "object") {
                     childWidget = new ObjectWidget(this._editor, key, prop, dataObj);
+                } else {
+                    // Brak danych (np. sekcja dodana do schematu po zapisaniu danych) – budujemy obiekt z wartości domyślnych schematu
+                    childWidget = new ObjectWidget(this._editor, key, prop, UseDefaultData);
                 }
             } else if (prop.type === "array") {
                 childWidget = new ArrayWidget(this._editor, key, prop, this._data[key] || []);

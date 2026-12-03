@@ -500,7 +500,7 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.oseditor-nmzzpp1hty {
                 align-items: center;
                 gap: 0.5rem;
                 padding: 0.5rem 0.75rem;
-                background-color: #c4d7e6;
+                background-color: #aaa;
                 font-weight: bold;
                 cursor: pointer;
                 user-select: none;
@@ -511,6 +511,7 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.oseditor-nmzzpp1hty {
 
                 &:focus-visible {
                     outline: 2px solid #007acc;
+                    background-color: #aec8dc;
                     outline-offset: -2px;
                 }
 
@@ -563,6 +564,36 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.oseditor-nmzzpp1hty {
                     display: none;
                 }
             }
+        }
+    }
+
+    /* Podsekcja (obiekt zagnieżdżony w innym obiekcie, np. config.categories) – wyraźnie oddzielona od sąsiednich pól */
+    & .object-widget:not(.root-widget) > .block-content > .object-widget {
+        border: 1px solid #c4c4c4;
+        border-radius: 0.25rem;
+        background-color: #f7f7f7;
+        padding-bottom: 0.5rem;
+        margin: 0.25rem 0;
+
+        & > .block-title {
+            background-color: #dedede;
+            font-size: 0.9rem;
+        }
+    }
+
+    & .array-widget.accordion-empty {
+        display: none;
+    }
+
+    /* Zagnieżdżony akordeon (np. zadania wewnątrz planszy) – lżejszy nagłówek */
+    & .array-widget.accordion .array-widget.accordion > .block-content > .item > .accordion-header {
+        background-color: #d6d6d6;
+        font-weight: normal;
+        padding: 0.35rem 0.75rem;
+
+        &:hover,
+        &:focus-visible {
+            background-color: #c4d7e6;
         }
     }
 
@@ -3617,6 +3648,10 @@ class ArrayWidget extends Widget {
                 }
             });
         }
+        // Pusty akordeon bez możliwości dodawania elementów nie ma czego pokazać – ukrywamy go w całości.
+        if (this._accordion && !this._editable && this._items.length === 0) {
+            this.class("accordion-empty");
+        }
         if (this._editable) {
             create(this, "div")
                 .class("actions")
@@ -4014,6 +4049,10 @@ class ObjectWidget extends Widget {
                 const dataObj = this._data[key] || null;
                 if (dataObj !== null && typeof dataObj === "object") {
                     childWidget = new ObjectWidget(this._editor, key, prop, dataObj);
+                }
+                else {
+                    // Brak danych (np. sekcja dodana do schematu po zapisaniu danych) – budujemy obiekt z wartości domyślnych schematu
+                    childWidget = new ObjectWidget(this._editor, key, prop, UseDefaultData);
                 }
             }
             else if (prop.type === "array") {
