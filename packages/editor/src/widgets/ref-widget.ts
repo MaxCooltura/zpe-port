@@ -141,6 +141,11 @@ export class RefWidget extends Widget {
                     }
                 }
 
+                const labels = this._schema.enum;
+                if (labels && typeof labels === "object" && typeof value === "string" && labels[value] !== undefined) {
+                    value = labels[value];
+                }
+
                 this._ref
                     .text(value || "")
 

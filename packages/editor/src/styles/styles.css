@@ -463,6 +463,94 @@
         }
     }
 
+    & .array-widget.accordion {
+        & > .accordion-controls {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.5rem;
+
+            & button:hover {
+                width: auto;
+                height: 2rem;
+            }
+        }
+
+        & > .block-content > .item {
+            flex-wrap: wrap;
+
+            & > .accordion-header {
+                flex: 0 0 100%;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                padding: 0.5rem 0.75rem;
+                background-color: #aaa;
+                font-weight: bold;
+                cursor: pointer;
+                user-select: none;
+
+                &:hover {
+                    background-color: #aec8dc;
+                }
+
+                &:focus-visible {
+                    outline: 2px solid #007acc;
+                    background-color: #aec8dc;
+                    outline-offset: -2px;
+                }
+
+                & > .accordion-arrow::before {
+                    content: "▾";
+                    display: inline-block;
+                    width: 1rem;
+                    transition: transform 0.15s;
+                }
+
+                & > .accordion-title {
+                    flex: auto;
+
+                    & .ref-widget > div {
+                        margin-bottom: 0 !important;
+                    }
+                }
+
+                & > .accordion-status {
+                    display: none;
+                    font-size: 0.75rem;
+                    font-weight: normal;
+                    padding: 0.1rem 0.5rem;
+                    border-radius: 0.25rem;
+                    background-color: #838383;
+                    color: #fff;
+                }
+            }
+
+            &.item-disabled > .accordion-header {
+                color: #666;
+
+                & > .accordion-title {
+                    text-decoration: line-through;
+                }
+
+                & > .accordion-status {
+                    display: inline-block;
+                }
+            }
+
+            &.collapsed {
+                & > .accordion-header > .accordion-arrow::before {
+                    transform: rotate(-90deg);
+                }
+
+                & > .item-header,
+                & > .item-content,
+                & > .item-actions {
+                    display: none;
+                }
+            }
+        }
+    }
+
     & .root-widget {
         padding-top: 0.5rem;
         padding-bottom: 0.5rem;

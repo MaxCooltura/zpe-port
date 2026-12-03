@@ -1,5 +1,6 @@
 import { create, DOMNode } from "@/duct-tape";
-import { Editor, SchemaElementArray, SchemaElementId, SchemaElementNumber, SchemaElementObject, SchemaElementString, UseDefaultData } from "~/editor";
+import { RefWidget } from "./ref-widget";
+import { Editor, SchemaArrayAccordion, SchemaElementArray, SchemaElementId, SchemaElementNumber, SchemaElementObject, SchemaElementString, UseDefaultData } from "~/editor";
 import { ObjectWidget } from "./object-widget";
 import { Widget } from "./widget";
 import { createHelpButton } from "~/components/help";
@@ -24,6 +25,8 @@ export class ArrayWidget extends Widget {
     private _controls: string | null;
     private _itemCounter: number = 0;
     private _draggedItem: DOMNode<"div"> | null = null;
+    private _accordion: SchemaArrayAccordion | null;
+    private _accordionToggles: Map<DOMNode<"div">, (expanded: boolean) => void> = new Map();
 
     constructor(editor: Editor, key: string, schema: SchemaElementArray, data: any[]) {
         super(editor, key);
@@ -34,6 +37,9 @@ export class ArrayWidget extends Widget {
         this._reorderable = schema.reorderable ?? false;
         this._editable = schema.editable ?? false;
         this._controls = schema.controls ?? null;
+        this._accordion = schema.accordion
+            ? (schema.accordion === true ? {} : schema.accordion)
+            : null;
         this.class("array-widget");
 
         const titleNode = create(this, "div")
@@ -51,6 +57,23 @@ export class ArrayWidget extends Widget {
                 helpFile: this._schema.helpFile,
             })
                 .mount(titleNode);
+        }
+
+        if (this._accordion) {
+            this.class("accordion");
+            create(this, "div")
+                .class("accordion-controls")
+                .mount(this)
+                .append(
+                    create(this, "button")
+                        .attr("type", "button")
+                        .text("Rozwiń wszystkie")
+                        .on("click", () => this.setAllExpanded(true)),
+                    create(this, "button")
+                        .attr("type", "button")
+                        .text("Zwiń wszystkie")
+                        .on("click", () => this.setAllExpanded(false))
+                );
         }
 
         this.append(
@@ -107,6 +130,10 @@ export class ArrayWidget extends Widget {
     addItem(key: string, data: any): void {
         const item = create(this, "div").class("item");
         this._itemsContainer.append(item);
+
+        if (this._accordion) {
+            this.createAccordionHeader(item, data);
+        }
 
         const itemHandle = create(item, "div")
             .class("item-header")
@@ -221,6 +248,20 @@ export class ArrayWidget extends Widget {
                 childWidget.mount(itemContent);
             }
 
+            const statusKey = this._accordion?.statusKey;
+            if (statusKey && childWidget) {
+                const widget = childWidget;
+                const updateStatus = () => {
+                    const value = widget.getValue();
+                    const enabled = !(value && typeof value === "object" && value[statusKey] === false);
+                    item.class("item-disabled", !enabled);
+                };
+                updateStatus();
+                // Zmiany w polach elementu (np. checkbox "enabled") wypływają jako zdarzenia input/change.
+                item.on("input", updateStatus);
+                item.on("change", updateStatus);
+            }
+
             if (this._editable && childWidget) {
                 create(item, "div")
                     .class("item-actions")
@@ -241,6 +282,52 @@ export class ArrayWidget extends Widget {
             });
             idWidget.mount(itemContent);
         }
+    }
+
+    private createAccordionHeader(item: DOMNode<"div">, data: any): void {
+        const options = this._accordion!;
+        const itemData: Record<string, any> = data && typeof data === "object" && data !== UseDefaultData ? data : {};
+
+        const header = create(item, "div")
+            .class("accordion-header")
+            .attr("role", "button")
+            .attr("tabindex", 0)
+            .mount(item);
+
+        create(item, "span").class("accordion-arrow").attr("aria-hidden", "true").mount(header);
+
+        const titleNode = create(item, "span").class("accordion-title").mount(header);
+        const title = options.title ?? "";
+        if (title.includes("#/")) {
+            // Ścieżka w formacie ref – tytuł pobierany z pliku danych (np. scenario.json)
+            new RefWidget(this._editor, "accordion-title", { type: "ref", path: title }, itemData).mount(titleNode);
+        } else {
+            const text = title.replace(/\${(.*?)}/g, (_, key) => String(itemData[key] ?? ""));
+            titleNode.text(text || `Element ${this._items.length + 1}`);
+        }
+
+        create(item, "span").class("accordion-status").text("wyłączone").mount(header);
+
+        const setExpanded = (expanded: boolean) => {
+            item.class("collapsed", !expanded);
+            header.attr("aria-expanded", expanded ? "true" : "false");
+        };
+        setExpanded(options.collapsed === false);
+
+        const toggle = () => setExpanded(item.element.classList.contains("collapsed"));
+        header.on("click", toggle);
+        header.on("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                toggle();
+            }
+        });
+
+        this._accordionToggles.set(item, setExpanded);
+    }
+
+    private setAllExpanded(expanded: boolean): void {
+        this._accordionToggles.forEach((setExpanded) => setExpanded(expanded));
     }
 
     updateItemOrder(): void {
@@ -284,6 +371,7 @@ export class ArrayWidget extends Widget {
         const itemIndex = this._items.findIndex(i => i.widget === item);
         if (itemIndex !== -1) {
             const itemNode = this._items[itemIndex].container;
+            this._accordionToggles.delete(itemNode);
             this._items.splice(itemIndex, 1);
             item.dispose();
             itemNode.dispose();

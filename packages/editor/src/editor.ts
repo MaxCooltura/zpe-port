@@ -56,6 +56,7 @@ export interface SchemaElementBoolean extends SchemaElementBase {
 export interface SchemaElementRef extends SchemaElementBase {
     type: "ref";
     path: string;
+    enum?: string | Record<string, string>;
 }
 
 export interface SchemaElementObject extends SchemaElementBase {
@@ -78,6 +79,18 @@ export interface SchemaElementArray extends SchemaElementBase {
     editable?: boolean;
     // Dodaje przyciski do zarządzania elementami tablicy, jeśli jest ustawione na true
     controls?: "horizontal" | "vertical";
+    // Wyświetla elementy tablicy jako zwijane sekcje (akordeon)
+    accordion?: boolean | SchemaArrayAccordion;
+}
+
+export interface SchemaArrayAccordion {
+    // Tytuł sekcji: zwykły tekst lub ścieżka w formacie `ref` (np. "scenario.json#/stages/${id}/title").
+    // Tokeny ${klucz} są zastępowane wartościami pól elementu.
+    title?: string;
+    // Klucz pola typu boolean w elemencie – gdy ma wartość false, nagłówek sekcji jest oznaczony jako wyłączony.
+    statusKey?: string;
+    // Czy sekcje są domyślnie zwinięte (domyślnie true).
+    collapsed?: boolean;
 }
 
 export const UseDefaultData: Record<string, boolean> = { __useDefaultData: true };
@@ -167,7 +180,7 @@ export class Editor extends Disposable {
 
     replaceDefinitions(schema: SchemaElementObject): void {
         for (const [key, prop] of Object.entries(schema.properties)) {
-            if (prop.type === "string" && prop.enum && typeof prop.enum === "string" && this._types[prop.enum]) {
+            if ((prop.type === "string" || prop.type === "ref") && prop.enum && typeof prop.enum === "string" && this._types[prop.enum]) {
                 schema.properties[key] = {
                     ...prop,
                     enum: this._types[prop.enum]

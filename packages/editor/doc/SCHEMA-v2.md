@@ -571,6 +571,31 @@ Gdzie:
 - `editable` - opcjonalna flaga określająca, czy elementy tablicy mogą być edytowane (dodawane, usuwane).
 - `controls` - jeżeli jest ustawiony to widoczne będą przyciski do zmiany układu elementów tablicy, może przyjmować wartości `"horizontal"` lub `"vertical"`.
 - `item` - definicja elementu tablicy, może być dowolnym elementem schematu.
+- `accordion` - opcjonalnie wyświetla elementy tablicy jako zwijane sekcje (akordeon) z przyciskami „Rozwiń wszystkie” / „Zwiń wszystkie”. Może przyjmować wartość `true` lub obiekt:
+    - `title` - tytuł sekcji: zwykły tekst z tokenami `${klucz}` (wartości pól elementu) albo ścieżka w formacie `ref`, np. `"scenario.json#/stages/${id}/title"`,
+    - `statusKey` - klucz pola typu `boolean` elementu; gdy ma wartość `false`, nagłówek sekcji jest oznaczony jako wyłączony,
+    - `collapsed` - czy sekcje są domyślnie zwinięte (domyślnie `true`).
+
+Przykład akordeonu:
+
+```json
+"stages": {
+    "type": "array",
+    "label": "Plansze",
+    "accordion": {
+        "title": "scenario.json#/stages/${id}/title",
+        "statusKey": "enabled",
+        "collapsed": true
+    },
+    "item": {
+        "type": "object",
+        "properties": {
+            "id": { "type": "id" },
+            "enabled": { "type": "boolean", "label": "Włączona", "default": true }
+        }
+    }
+}
+```
 
 Przykład:
 

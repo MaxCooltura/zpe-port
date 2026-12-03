@@ -5,9 +5,6 @@ define(() => { return /******/ (() => { // webpackBootstrap
 /***/ 256
 (module, __webpack_exports__, __webpack_require__) {
 
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   A: () => (__WEBPACK_DEFAULT_EXPORT__)
-/* harmony export */ });
 /* harmony import */ var _node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(758);
 /* harmony import */ var _node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(935);
@@ -482,6 +479,93 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.oseditor-nmzzpp1hty {
         }
     }
 
+    & .array-widget.accordion {
+        & > .accordion-controls {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.5rem;
+
+            & button:hover {
+                width: auto;
+                height: 2rem;
+            }
+        }
+
+        & > .block-content > .item {
+            flex-wrap: wrap;
+
+            & > .accordion-header {
+                flex: 0 0 100%;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                padding: 0.5rem 0.75rem;
+                background-color: #c4d7e6;
+                font-weight: bold;
+                cursor: pointer;
+                user-select: none;
+
+                &:hover {
+                    background-color: #aec8dc;
+                }
+
+                &:focus-visible {
+                    outline: 2px solid #007acc;
+                    outline-offset: -2px;
+                }
+
+                & > .accordion-arrow::before {
+                    content: "▾";
+                    display: inline-block;
+                    width: 1rem;
+                    transition: transform 0.15s;
+                }
+
+                & > .accordion-title {
+                    flex: auto;
+
+                    & .ref-widget > div {
+                        margin-bottom: 0 !important;
+                    }
+                }
+
+                & > .accordion-status {
+                    display: none;
+                    font-size: 0.75rem;
+                    font-weight: normal;
+                    padding: 0.1rem 0.5rem;
+                    border-radius: 0.25rem;
+                    background-color: #838383;
+                    color: #fff;
+                }
+            }
+
+            &.item-disabled > .accordion-header {
+                color: #666;
+
+                & > .accordion-title {
+                    text-decoration: line-through;
+                }
+
+                & > .accordion-status {
+                    display: inline-block;
+                }
+            }
+
+            &.collapsed {
+                & > .accordion-header > .accordion-arrow::before {
+                    transform: rotate(-90deg);
+                }
+
+                & > .item-header,
+                & > .item-content,
+                & > .item-actions {
+                    display: none;
+                }
+            }
+        }
+    }
+
     & .root-widget {
         padding-top: 0.5rem;
         padding-bottom: 0.5rem;
@@ -491,6 +575,10 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.oseditor-nmzzpp1hty {
 `, ""]);
 // Exports
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
+
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
 
 
 /***/ },
@@ -849,17 +937,17 @@ module.exports = styleTagTransform;
 /******/ 	});
 /************************************************************************/
 /******/ 	// The module cache
-/******/ 	var __webpack_module_cache__ = {};
+/******/ 	const __webpack_module_cache__ = {};
 /******/ 	
 /******/ 	// The require function
 /******/ 	function __webpack_require__(moduleId) {
 /******/ 		// Check if module is in cache
-/******/ 		var cachedModule = __webpack_module_cache__[moduleId];
+/******/ 		const cachedModule = __webpack_module_cache__[moduleId];
 /******/ 		if (cachedModule !== undefined) {
 /******/ 			return cachedModule.exports;
 /******/ 		}
 /******/ 		// Create a new module (and put it into the cache)
-/******/ 		var module = __webpack_module_cache__[moduleId] = {
+/******/ 		const module = __webpack_module_cache__[moduleId] = {
 /******/ 			id: moduleId,
 /******/ 			// no module.loaded needed
 /******/ 			exports: {}
@@ -877,7 +965,7 @@ module.exports = styleTagTransform;
 /******/ 	(() => {
 /******/ 		// getDefaultExport function for compatibility with non-harmony modules
 /******/ 		__webpack_require__.n = (module) => {
-/******/ 			var getter = module && module.__esModule ?
+/******/ 			const getter = module && module.__esModule ?
 /******/ 				() => (module['default']) :
 /******/ 				() => (module);
 /******/ 			__webpack_require__.d(getter, { a: getter });
@@ -887,11 +975,26 @@ module.exports = styleTagTransform;
 /******/ 	
 /******/ 	/* webpack/runtime/define property getters */
 /******/ 	(() => {
-/******/ 		// define getter functions for harmony exports
+/******/ 		// define getter/value functions for harmony exports
 /******/ 		__webpack_require__.d = (exports, definition) => {
-/******/ 			for(var key in definition) {
-/******/ 				if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
-/******/ 					Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
+/******/ 			if(Array.isArray(definition)) {
+/******/ 				var i = 0;
+/******/ 				while(i < definition.length) {
+/******/ 					var key = definition[i++];
+/******/ 					var binding = definition[i++];
+/******/ 					if(!__webpack_require__.o(exports, key)) {
+/******/ 						if(binding === 0) {
+/******/ 							Object.defineProperty(exports, key, { enumerable: true, value: definition[i++] });
+/******/ 						} else {
+/******/ 							Object.defineProperty(exports, key, { enumerable: true, get: binding });
+/******/ 						}
+/******/ 					} else if(binding === 0) { i++; }
+/******/ 				}
+/******/ 			} else {
+/******/ 				for(var key in definition) {
+/******/ 					if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 						Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
+/******/ 					}
 /******/ 				}
 /******/ 			}
 /******/ 		};
@@ -906,7 +1009,7 @@ module.exports = styleTagTransform;
 /******/ 	(() => {
 /******/ 		// define __esModule on exports
 /******/ 		__webpack_require__.r = (exports) => {
-/******/ 			if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
+/******/ 			if(Symbol.toStringTag) {
 /******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
 /******/ 			}
 /******/ 			Object.defineProperty(exports, '__esModule', { value: true });
@@ -919,7 +1022,7 @@ module.exports = styleTagTransform;
 /******/ 	})();
 /******/ 	
 /************************************************************************/
-var __webpack_exports__ = {};
+let __webpack_exports__ = {};
 // ESM COMPAT FLAG
 __webpack_require__.r(__webpack_exports__);
 
@@ -3306,6 +3409,10 @@ class RefWidget extends Widget {
                         }
                     }
                 }
+                const labels = this._schema.enum;
+                if (labels && typeof labels === "object" && typeof value === "string" && labels[value] !== undefined) {
+                    value = labels[value];
+                }
                 this._ref
                     .text(value || "");
                 resolve();
@@ -3446,6 +3553,7 @@ class StringWidget extends Widget {
 
 
 
+
 class ArrayWidget extends Widget {
     _schema;
     // private _data: any[];
@@ -3456,6 +3564,8 @@ class ArrayWidget extends Widget {
     _controls;
     _itemCounter = 0;
     _draggedItem = null;
+    _accordion;
+    _accordionToggles = new Map();
     constructor(editor, key, schema, data) {
         super(editor, key);
         this._editor = editor;
@@ -3464,6 +3574,9 @@ class ArrayWidget extends Widget {
         this._reorderable = schema.reorderable ?? false;
         this._editable = schema.editable ?? false;
         this._controls = schema.controls ?? null;
+        this._accordion = schema.accordion
+            ? (schema.accordion === true ? {} : schema.accordion)
+            : null;
         this.class("array-widget");
         const titleNode = create(this, "div")
             .class("block-title")
@@ -3477,6 +3590,19 @@ class ArrayWidget extends Widget {
                 helpFile: this._schema.helpFile,
             })
                 .mount(titleNode);
+        }
+        if (this._accordion) {
+            this.class("accordion");
+            create(this, "div")
+                .class("accordion-controls")
+                .mount(this)
+                .append(create(this, "button")
+                .attr("type", "button")
+                .text("Rozwiń wszystkie")
+                .on("click", () => this.setAllExpanded(true)), create(this, "button")
+                .attr("type", "button")
+                .text("Zwiń wszystkie")
+                .on("click", () => this.setAllExpanded(false)));
         }
         this.append(this._itemsContainer = create(this, "div")
             .class("block-content"));
@@ -3526,6 +3652,9 @@ class ArrayWidget extends Widget {
     addItem(key, data) {
         const item = create(this, "div").class("item");
         this._itemsContainer.append(item);
+        if (this._accordion) {
+            this.createAccordionHeader(item, data);
+        }
         const itemHandle = create(item, "div")
             .class("item-header")
             .class("vertical", this._controls === "vertical")
@@ -3626,6 +3755,19 @@ class ArrayWidget extends Widget {
                 });
                 childWidget.mount(itemContent);
             }
+            const statusKey = this._accordion?.statusKey;
+            if (statusKey && childWidget) {
+                const widget = childWidget;
+                const updateStatus = () => {
+                    const value = widget.getValue();
+                    const enabled = !(value && typeof value === "object" && value[statusKey] === false);
+                    item.class("item-disabled", !enabled);
+                };
+                updateStatus();
+                // Zmiany w polach elementu (np. checkbox "enabled") wypływają jako zdarzenia input/change.
+                item.on("input", updateStatus);
+                item.on("change", updateStatus);
+            }
             if (this._editable && childWidget) {
                 create(item, "div")
                     .class("item-actions")
@@ -3645,6 +3787,44 @@ class ArrayWidget extends Widget {
             });
             idWidget.mount(itemContent);
         }
+    }
+    createAccordionHeader(item, data) {
+        const options = this._accordion;
+        const itemData = data && typeof data === "object" && data !== UseDefaultData ? data : {};
+        const header = create(item, "div")
+            .class("accordion-header")
+            .attr("role", "button")
+            .attr("tabindex", 0)
+            .mount(item);
+        create(item, "span").class("accordion-arrow").attr("aria-hidden", "true").mount(header);
+        const titleNode = create(item, "span").class("accordion-title").mount(header);
+        const title = options.title ?? "";
+        if (title.includes("#/")) {
+            // Ścieżka w formacie ref – tytuł pobierany z pliku danych (np. scenario.json)
+            new RefWidget(this._editor, "accordion-title", { type: "ref", path: title }, itemData).mount(titleNode);
+        }
+        else {
+            const text = title.replace(/\${(.*?)}/g, (_, key) => String(itemData[key] ?? ""));
+            titleNode.text(text || `Element ${this._items.length + 1}`);
+        }
+        create(item, "span").class("accordion-status").text("wyłączone").mount(header);
+        const setExpanded = (expanded) => {
+            item.class("collapsed", !expanded);
+            header.attr("aria-expanded", expanded ? "true" : "false");
+        };
+        setExpanded(options.collapsed === false);
+        const toggle = () => setExpanded(item.element.classList.contains("collapsed"));
+        header.on("click", toggle);
+        header.on("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                toggle();
+            }
+        });
+        this._accordionToggles.set(item, setExpanded);
+    }
+    setAllExpanded(expanded) {
+        this._accordionToggles.forEach((setExpanded) => setExpanded(expanded));
     }
     updateItemOrder() {
         const containerChildren = Array.from(this._itemsContainer.element.children);
@@ -3683,6 +3863,7 @@ class ArrayWidget extends Widget {
         const itemIndex = this._items.findIndex(i => i.widget === item);
         if (itemIndex !== -1) {
             const itemNode = this._items[itemIndex].container;
+            this._accordionToggles.delete(itemNode);
             this._items.splice(itemIndex, 1);
             item.dispose();
             itemNode.dispose();
@@ -3961,7 +4142,7 @@ class Editor extends Disposable {
     }
     replaceDefinitions(schema) {
         for (const [key, prop] of Object.entries(schema.properties)) {
-            if (prop.type === "string" && prop.enum && typeof prop.enum === "string" && this._types[prop.enum]) {
+            if ((prop.type === "string" || prop.type === "ref") && prop.enum && typeof prop.enum === "string" && this._types[prop.enum]) {
                 schema.properties[key] = {
                     ...prop,
                     enum: this._types[prop.enum]
