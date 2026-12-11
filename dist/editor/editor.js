@@ -2,12 +2,12 @@ define(() => { return /******/ (() => { // webpackBootstrap
 /******/ 	"use strict";
 /******/ 	var __webpack_modules__ = ({
 
-/***/ 256
+/***/ 425
 (module, __webpack_exports__, __webpack_require__) {
 
-/* harmony import */ var _node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(758);
+/* harmony import */ var _node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(601);
 /* harmony import */ var _node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_noSourceMaps_js__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(935);
+/* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(314);
 /* harmony import */ var _node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_node_modules_css_loader_dist_runtime_api_js__WEBPACK_IMPORTED_MODULE_1__);
 // Imports
 
@@ -608,13 +608,13 @@ ___CSS_LOADER_EXPORT___.push([module.id, `.oseditor-nmzzpp1hty {
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (___CSS_LOADER_EXPORT___);
 
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [
-/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */   "A", 0, __WEBPACK_DEFAULT_EXPORT__
 /* harmony export */ ]);
 
 
 /***/ },
 
-/***/ 935
+/***/ 314
 (module) {
 
 
@@ -705,7 +705,7 @@ module.exports = function (cssWithMappingToString) {
 
 /***/ },
 
-/***/ 758
+/***/ 601
 (module) {
 
 
@@ -714,11 +714,107 @@ module.exports = function (i) {
   return i[1];
 };
 
-/***/ },
+/***/ }
 
-/***/ 591
-(module) {
+/******/ 	});
+/************************************************************************/
+/******/ 	// The module cache
+/******/ 	const __webpack_module_cache__ = {};
+/******/ 	
+/******/ 	// The require function
+/******/ 	function __webpack_require__(moduleId) {
+/******/ 		// Check if module is in cache
+/******/ 		const cachedModule = __webpack_module_cache__[moduleId];
+/******/ 		if (cachedModule !== undefined) {
+/******/ 			return cachedModule.exports;
+/******/ 		}
+/******/ 		// Create a new module (and put it into the cache)
+/******/ 		const module = __webpack_module_cache__[moduleId] = {
+/******/ 			id: moduleId,
+/******/ 			// no module.loaded needed
+/******/ 			exports: {}
+/******/ 		};
+/******/ 	
+/******/ 		// Execute the module function
+/******/ 		__webpack_modules__[moduleId](module, module.exports, __webpack_require__);
+/******/ 	
+/******/ 		// Return the exports of the module
+/******/ 		return module.exports;
+/******/ 	}
+/******/ 	
+/************************************************************************/
+/******/ 	/* webpack/runtime/compat get default export */
+/******/ 	// getDefaultExport function for compatibility with non-harmony modules
+/******/ 	__webpack_require__.n = (module) => {
+/******/ 		const getter = module && module.__esModule ?
+/******/ 			() => (module['default']) :
+/******/ 			() => (module);
+/******/ 		__webpack_require__.d(getter, { a: getter });
+/******/ 		return getter;
+/******/ 	};
+/******/ 	
+/******/ 	/* webpack/runtime/concatenation wrap */
+/******/ 	// wrap a concatenated module body as a lazy, memoized accessor; mod is
+/******/ 	// set before the body runs so re-entrant calls (require cycles) observe
+/******/ 	// the partial exports like Node.js
+/******/ 	__webpack_require__.cw = (body) => {
+/******/ 		var mod;
+/******/ 		return () => {
+/******/ 			if (body) {
+/******/ 				var fn = body;
+/******/ 				body = 0;
+/******/ 				mod = { exports: {} };
+/******/ 				fn.call(mod.exports, mod, mod.exports);
+/******/ 			}
+/******/ 			return mod.exports;
+/******/ 		};
+/******/ 	};
+/******/ 	
+/******/ 	/* webpack/runtime/define property getters */
+/******/ 	// define getter/value functions for harmony exports
+/******/ 	__webpack_require__.d = (exports, definition) => {
+/******/ 		if(Array.isArray(definition)) {
+/******/ 			var i = 0;
+/******/ 			while(i < definition.length) {
+/******/ 				var key = definition[i++];
+/******/ 				var binding = definition[i++];
+/******/ 				var descriptor = binding ? { enumerable: true, get: binding } : { enumerable: true, value: definition[i++] };
+/******/ 				if(!__webpack_require__.o(exports, key)) Object.defineProperty(exports, key, descriptor);
+/******/ 			}
+/******/ 		} else {
+/******/ 			for(var key in definition) {
+/******/ 				if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 					Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
+/******/ 				}
+/******/ 			}
+/******/ 		}
+/******/ 	};
+/******/ 	
+/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
+/******/ 	__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop));
+/******/ 	
+/******/ 	/* webpack/runtime/make namespace object */
+/******/ 	// define __esModule on exports
+/******/ 	__webpack_require__.r = (exports) => {
+/******/ 		Object.defineProperties(exports, { [Symbol.toStringTag]: { value: 'Module' }, __esModule: { value: true } });
+/******/ 	};
+/******/ 	
+/******/ 	/* webpack/runtime/nonce */
+/******/ 	__webpack_require__.nc = undefined;
+/******/ 	
+/************************************************************************/
+let __webpack_exports__ = {};
+// ESM COMPAT FLAG
+__webpack_require__.r(__webpack_exports__);
 
+// EXPORTS
+__webpack_require__.d(__webpack_exports__, {
+  create: () => (/* binding */ main_create),
+  "default": () => (/* binding */ main)
+});
+
+// MODULE: ./node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js
+var injectStylesIntoStyleTag_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
 var stylesInDOM = [];
@@ -803,12 +899,10 @@ module.exports = function (list, options) {
     lastIdentifiers = newLastIdentifiers;
   };
 };
+});
 
-/***/ },
-
-/***/ 128
-(module) {
-
+// MODULE: ./node_modules/style-loader/dist/runtime/insertBySelector.js
+var insertBySelector_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
 var memo = {};
@@ -843,12 +937,10 @@ function insertBySelector(insert, style) {
   target.appendChild(style);
 }
 module.exports = insertBySelector;
+});
 
-/***/ },
-
-/***/ 51
-(module) {
-
+// MODULE: ./node_modules/style-loader/dist/runtime/insertStyleElement.js
+var insertStyleElement_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
 /* istanbul ignore next  */
@@ -859,12 +951,10 @@ function insertStyleElement(options) {
   return element;
 }
 module.exports = insertStyleElement;
+});
 
-/***/ },
-
-/***/ 855
-(module, __unused_webpack_exports, __webpack_require__) {
-
+// MODULE: ./node_modules/style-loader/dist/runtime/setAttributesWithoutAttributes.js
+var setAttributesWithoutAttributes_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
 /* istanbul ignore next  */
@@ -875,12 +965,10 @@ function setAttributesWithoutAttributes(styleElement) {
   }
 }
 module.exports = setAttributesWithoutAttributes;
+});
 
-/***/ },
-
-/***/ 740
-(module) {
-
+// MODULE: ./node_modules/style-loader/dist/runtime/styleDomAPI.js
+var styleDomAPI_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
 /* istanbul ignore next  */
@@ -942,12 +1030,10 @@ function domAPI(options) {
   };
 }
 module.exports = domAPI;
+});
 
-/***/ },
-
-/***/ 656
-(module) {
-
+// MODULE: ./node_modules/style-loader/dist/runtime/styleTagTransform.js
+var styleTagTransform_namespaceFn = /*#__PURE__*/__webpack_require__.cw((module) => {
 
 
 /* istanbul ignore next  */
@@ -962,105 +1048,6 @@ function styleTagTransform(css, styleElement) {
   }
 }
 module.exports = styleTagTransform;
-
-/***/ }
-
-/******/ 	});
-/************************************************************************/
-/******/ 	// The module cache
-/******/ 	const __webpack_module_cache__ = {};
-/******/ 	
-/******/ 	// The require function
-/******/ 	function __webpack_require__(moduleId) {
-/******/ 		// Check if module is in cache
-/******/ 		const cachedModule = __webpack_module_cache__[moduleId];
-/******/ 		if (cachedModule !== undefined) {
-/******/ 			return cachedModule.exports;
-/******/ 		}
-/******/ 		// Create a new module (and put it into the cache)
-/******/ 		const module = __webpack_module_cache__[moduleId] = {
-/******/ 			id: moduleId,
-/******/ 			// no module.loaded needed
-/******/ 			exports: {}
-/******/ 		};
-/******/ 	
-/******/ 		// Execute the module function
-/******/ 		__webpack_modules__[moduleId](module, module.exports, __webpack_require__);
-/******/ 	
-/******/ 		// Return the exports of the module
-/******/ 		return module.exports;
-/******/ 	}
-/******/ 	
-/************************************************************************/
-/******/ 	/* webpack/runtime/compat get default export */
-/******/ 	(() => {
-/******/ 		// getDefaultExport function for compatibility with non-harmony modules
-/******/ 		__webpack_require__.n = (module) => {
-/******/ 			const getter = module && module.__esModule ?
-/******/ 				() => (module['default']) :
-/******/ 				() => (module);
-/******/ 			__webpack_require__.d(getter, { a: getter });
-/******/ 			return getter;
-/******/ 		};
-/******/ 	})();
-/******/ 	
-/******/ 	/* webpack/runtime/define property getters */
-/******/ 	(() => {
-/******/ 		// define getter/value functions for harmony exports
-/******/ 		__webpack_require__.d = (exports, definition) => {
-/******/ 			if(Array.isArray(definition)) {
-/******/ 				var i = 0;
-/******/ 				while(i < definition.length) {
-/******/ 					var key = definition[i++];
-/******/ 					var binding = definition[i++];
-/******/ 					if(!__webpack_require__.o(exports, key)) {
-/******/ 						if(binding === 0) {
-/******/ 							Object.defineProperty(exports, key, { enumerable: true, value: definition[i++] });
-/******/ 						} else {
-/******/ 							Object.defineProperty(exports, key, { enumerable: true, get: binding });
-/******/ 						}
-/******/ 					} else if(binding === 0) { i++; }
-/******/ 				}
-/******/ 			} else {
-/******/ 				for(var key in definition) {
-/******/ 					if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
-/******/ 						Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
-/******/ 					}
-/******/ 				}
-/******/ 			}
-/******/ 		};
-/******/ 	})();
-/******/ 	
-/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
-/******/ 	(() => {
-/******/ 		__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
-/******/ 	})();
-/******/ 	
-/******/ 	/* webpack/runtime/make namespace object */
-/******/ 	(() => {
-/******/ 		// define __esModule on exports
-/******/ 		__webpack_require__.r = (exports) => {
-/******/ 			if(Symbol.toStringTag) {
-/******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
-/******/ 			}
-/******/ 			Object.defineProperty(exports, '__esModule', { value: true });
-/******/ 		};
-/******/ 	})();
-/******/ 	
-/******/ 	/* webpack/runtime/nonce */
-/******/ 	(() => {
-/******/ 		__webpack_require__.nc = undefined;
-/******/ 	})();
-/******/ 	
-/************************************************************************/
-let __webpack_exports__ = {};
-// ESM COMPAT FLAG
-__webpack_require__.r(__webpack_exports__);
-
-// EXPORTS
-__webpack_require__.d(__webpack_exports__, {
-  create: () => (/* binding */ main_create),
-  "default": () => (/* binding */ main)
 });
 
 ;// ./packages/editor/packages/duct-tape/src/common.ts
@@ -3312,10 +3299,100 @@ class NumberWidget extends Widget {
     }
 }
 
+;// ./packages/editor/src/utils/ref-path.ts
+const cache = new Map();
+function fetchFileData(editor, file) {
+    let promise = cache.get(file);
+    if (!promise) {
+        promise = fetch(editor.api.enginePath(file)).then(async (response) => {
+            if (!response.ok) {
+                throw new Error(`Failed to fetch file: ${file}`);
+            }
+            return response.json();
+        });
+        promise.catch((error) => {
+            console.error(`Error fetching file '${file}':`, error);
+            cache.delete(file);
+        });
+        cache.set(file, promise);
+    }
+    return promise;
+}
+function fillTokens(template, data) {
+    return template.replace(/\${(.*?)}/g, (_, key) => {
+        const value = data?.[key];
+        return value === undefined || value === null ? "" : String(value);
+    });
+}
+function resolveSegments(value, segments, data) {
+    if (segments.length === 0) {
+        return value;
+    }
+    if (value === undefined || value === null) {
+        return undefined;
+    }
+    const [segment, ...rest] = segments;
+    // Wildcard – przeszukuje wszystkie elementy tablicy (lub wartości obiektu)
+    // i zwraca pierwszy znaleziony wynik dla pozostałej części ścieżki.
+    if (segment === "*") {
+        const children = Array.isArray(value) ? value : typeof value === "object" ? Object.values(value) : [];
+        for (const child of children) {
+            const result = resolveSegments(child, rest, data);
+            if (result !== undefined) {
+                return result;
+            }
+        }
+        return undefined;
+    }
+    if (segment.startsWith("[") && segment.endsWith("]")) {
+        if (!Array.isArray(value)) {
+            return undefined;
+        }
+        const inner = segment.slice(1, -1);
+        if (inner.startsWith("{") && inner.endsWith("}")) {
+            // Dostęp do elementu tablicy po wartościach właściwości, np. [{id:${id}}]
+            const conditions = inner.slice(1, -1).split(",").map((cond) => {
+                const [propKey, propValueTemplate = ""] = cond.split(":").map((s) => s.trim());
+                return { propKey, propValue: fillTokens(propValueTemplate, data) };
+            });
+            const found = value.find((item) => item && conditions.every(({ propKey, propValue }) => item[propKey] == propValue));
+            return resolveSegments(found, rest, data);
+        }
+        // Dostęp do elementu tablicy po indeksie
+        const index = parseInt(inner, 10);
+        if (isNaN(index) || index < 0 || index >= value.length) {
+            return undefined;
+        }
+        return resolveSegments(value[index], rest, data);
+    }
+    const key = fillTokens(segment, data);
+    if (typeof value === "object" && Object.prototype.hasOwnProperty.call(value, key)) {
+        return resolveSegments(value[key], rest, data);
+    }
+    return undefined;
+}
+/**
+ * Rozwiązuje ścieżkę w formacie `plik.json#/segment/[{klucz:${pole}}]/*` na wartość z pliku danych.
+ * Tokeny ${pole} są zastępowane wartościami z `data`.
+ * Segment `*` przeszukuje wszystkie elementy tablicy i zwraca pierwsze trafienie.
+ */
+async function resolveRefPath(editor, rawPath, data) {
+    const hashIndex = rawPath.indexOf("#");
+    const file = fillTokens(hashIndex >= 0 ? rawPath.slice(0, hashIndex) : rawPath, data);
+    const pointer = hashIndex >= 0 ? rawPath.slice(hashIndex + 1) : "";
+    const segments = pointer.split("/").filter((seg) => seg.length > 0);
+    const fileData = await fetchFileData(editor, file);
+    const value = resolveSegments(fileData, segments, data);
+    if (value === undefined) {
+        console.warn(`Ref path '${rawPath}' could not be resolved.`);
+    }
+    return value;
+}
+
 ;// ./packages/editor/src/widgets/ref-widget.ts
 
 
-const cache = new Map();
+
 class RefWidget extends Widget {
     _schema;
     _data;
@@ -3339,119 +3416,13 @@ class RefWidget extends Widget {
             .mount(this);
         this.build();
     }
-    async getFileData(path) {
-        return new Promise((resolve, reject) => {
-            if (cache.has(path)) {
-                resolve(cache.get(path));
-                return;
-            }
-            fetch(this._editor.api.enginePath(path)).then(async (response) => {
-                if (!response.ok) {
-                    reject(new Error(`Failed to fetch file: ${path}`));
-                    return;
-                }
-                const data = await response.json();
-                cache.set(path, data);
-                resolve(data);
-            }).catch((error) => {
-                console.error(`Error fetching file '${path}':`, error);
-                reject(error);
-            });
-        });
-    }
     async build() {
-        return new Promise(async (resolve, reject) => {
-            try {
-                const rawPath = this._schema.path;
-                const tokens = rawPath.match(/\${(.*?)}/g) || [];
-                const path = tokens.reduce((acc, token) => {
-                    const key = token.slice(2, -1);
-                    const value = this._data[key] || "";
-                    return acc.replace(token, value);
-                }, rawPath);
-                const fileData = await this.getFileData(path.split("#")[0]);
-                const pointer = path.split("#")[1];
-                const segments = pointer.split("/").filter(seg => seg.length > 0);
-                let value = fileData;
-                for (let segment of segments) {
-                    if (segment.startsWith("[") && segment.endsWith("]")) {
-                        if (!Array.isArray(value)) {
-                            value = undefined;
-                            console.warn(`Expected array but found non-array at segment: ${segment}`);
-                            break;
-                        }
-                        segment = segment.slice(1, -1); // Remove [ and ]
-                        if (segment.startsWith("{") && segment.endsWith("}")) {
-                            // Array access by property
-                            const conditionStr = segment.slice(1, -1); // Remove { and }
-                            const conditions = conditionStr.split(",").map(s => s.trim());
-                            const conditionsTokens = conditions.map(cond => {
-                                const [propKey, propValueTemplate] = cond.split(":");
-                                const propValueTokens = propValueTemplate.match(/\${(.*?)}/g) || [];
-                                const propValue = propValueTokens.reduce((acc, token) => {
-                                    const key = token.slice(2, -1);
-                                    const value = this._data[key] || "";
-                                    return acc.replace(token, value);
-                                }, propValueTemplate);
-                                return { propKey, propValue };
-                            });
-                            let foundItem = undefined;
-                            for (const item of value) {
-                                let allMatch = true;
-                                for (const { propKey, propValue } of conditionsTokens) {
-                                    if (item[propKey] != propValue) {
-                                        allMatch = false;
-                                        break;
-                                    }
-                                }
-                                if (allMatch) {
-                                    foundItem = item;
-                                    break;
-                                }
-                            }
-                            if (foundItem !== undefined) {
-                                value = foundItem;
-                            }
-                            else {
-                                value = undefined;
-                                console.warn(`Array access by properties not found for segment: ${segment}`);
-                                break;
-                            }
-                        }
-                        else {
-                            // Array access by index
-                            const index = parseInt(segment, 10);
-                            if (isNaN(index) || index < 0 || index >= value.length) {
-                                value = undefined;
-                                console.warn(`Invalid array index access at segment: ${segment}`);
-                                break;
-                            }
-                            value = value[index];
-                        }
-                    }
-                    else {
-                        if (value.hasOwnProperty(segment)) {
-                            value = value[segment];
-                        }
-                        else {
-                            value = undefined;
-                            console.warn(`Property '${segment}' not found in object.`);
-                            break;
-                        }
-                    }
-                }
-                const labels = this._schema.enum;
-                if (labels && typeof labels === "object" && typeof value === "string" && labels[value] !== undefined) {
-                    value = labels[value];
-                }
-                this._ref
-                    .text(value || "");
-                resolve();
-            }
-            catch (error) {
-                reject(error);
-            }
-        });
+        let value = await resolveRefPath(this._editor, this._schema.path, this._data);
+        const labels = this._schema.enum;
+        if (labels && typeof labels === "object" && typeof value === "string" && labels[value] !== undefined) {
+            value = labels[value];
+        }
+        this._ref.text(value || "");
     }
     getValue() {
         return null; // RefWidget does not have a direct value to return
@@ -3912,17 +3883,19 @@ class ArrayWidget extends Widget {
 
 
 
+
 class BooleanWidget extends Widget {
     _schema;
     _checkbox;
     _value;
-    constructor(editor, key, schema, value) {
+    constructor(editor, key, schema, value, data = {}) {
         super(editor, key);
         this._value = value !== undefined ? value : schema.default ?? false;
         this._editor = editor;
         this._schema = schema;
         this.class("boolean-widget");
-        const label = schema.label || key;
+        // Przy labelRef etykieta zastępcza (do czasu wczytania nazwy) to `label` lub pusty tekst zamiast klucza.
+        const label = schema.label || (schema.labelRef ? "" : key);
         this._checkbox = create(this, "input")
             .attr("type", "checkbox")
             .style("marginRight", "8px")
@@ -3932,10 +3905,19 @@ class BooleanWidget extends Widget {
             this._value = Boolean(this._checkbox.property("checked")) || false;
             this._editor.saveState();
         });
+        const labelText = create(this, "span").text(label);
         create(this, "label")
             .style("cursor", "pointer")
             .mount(this)
-            .append(create(this, "span").text(label));
+            .append(labelText);
+        if (schema.labelRef) {
+            resolveRefPath(this._editor, schema.labelRef, data)
+                .catch(() => undefined)
+                .then((resolved) => {
+                const hasValue = resolved !== undefined && resolved !== null && resolved !== "";
+                labelText.text(hasValue ? String(resolved) : schema.label || key);
+            });
+        }
         if (schema.help || schema.helpFile) {
             createHelpButton(this, this._editor, {
                 content: schema.help,
@@ -3981,6 +3963,7 @@ class ObjectWidget extends Widget {
     _data;
     _content;
     _widgets = [];
+    _visibilityRules = [];
     constructor(editor, key, schema, data) {
         super(editor, key);
         this._schema = schema;
@@ -4042,7 +4025,7 @@ class ObjectWidget extends Widget {
                     console.warn(`No default value provided for key '${key}' in schema! Using false as fallback.`);
                 }
                 const value = this._data !== UseDefaultData ? this._data[key] : this._schema.properties[key].default || false;
-                childWidget = new BooleanWidget(this._editor, key, prop, value);
+                childWidget = new BooleanWidget(this._editor, key, prop, value, this._data !== UseDefaultData ? this._data : {});
                 this._widgets.push(childWidget);
             }
             else if (prop.type === "object") {
@@ -4089,7 +4072,34 @@ class ObjectWidget extends Widget {
                 if (prop.private !== true) {
                     childWidget.mount(this._content);
                 }
+                if (prop.visibleIf !== undefined) {
+                    const conditions = Array.isArray(prop.visibleIf) ? prop.visibleIf : [prop.visibleIf];
+                    this._visibilityRules.push({ widget: childWidget, conditions });
+                }
             }
+        }
+        if (this._visibilityRules.length > 0) {
+            this.updateVisibility();
+            // Zmiany w polach obiektu (np. checkbox) wypływają jako zdarzenia input/change.
+            this._content.on("input", () => this.updateVisibility());
+            this._content.on("change", () => this.updateVisibility());
+        }
+    }
+    getFieldValue(key) {
+        const widget = this._widgets.find((w) => w.getKey() === key && !(w instanceof RefWidget));
+        if (widget) {
+            return widget.getValue();
+        }
+        return this._data !== UseDefaultData ? this._data[key] : undefined;
+    }
+    updateVisibility() {
+        for (const { widget, conditions } of this._visibilityRules) {
+            const visible = conditions.every((condition) => {
+                const negate = condition.startsWith("!");
+                const value = Boolean(this.getFieldValue(negate ? condition.slice(1) : condition));
+                return negate ? !value : value;
+            });
+            widget.style("display", visible ? "" : "none");
         }
     }
     getValue() {
@@ -4200,26 +4210,32 @@ class Editor extends Disposable {
     }
 }
 
-// EXTERNAL MODULE: ../../node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js
-var injectStylesIntoStyleTag = __webpack_require__(591);
-var injectStylesIntoStyleTag_default = /*#__PURE__*/__webpack_require__.n(injectStylesIntoStyleTag);
-// EXTERNAL MODULE: ../../node_modules/style-loader/dist/runtime/styleDomAPI.js
-var styleDomAPI = __webpack_require__(740);
-var styleDomAPI_default = /*#__PURE__*/__webpack_require__.n(styleDomAPI);
-// EXTERNAL MODULE: ../../node_modules/style-loader/dist/runtime/insertBySelector.js
-var insertBySelector = __webpack_require__(128);
-var insertBySelector_default = /*#__PURE__*/__webpack_require__.n(insertBySelector);
-// EXTERNAL MODULE: ../../node_modules/style-loader/dist/runtime/setAttributesWithoutAttributes.js
-var setAttributesWithoutAttributes = __webpack_require__(855);
-var setAttributesWithoutAttributes_default = /*#__PURE__*/__webpack_require__.n(setAttributesWithoutAttributes);
-// EXTERNAL MODULE: ../../node_modules/style-loader/dist/runtime/insertStyleElement.js
-var insertStyleElement = __webpack_require__(51);
-var insertStyleElement_default = /*#__PURE__*/__webpack_require__.n(insertStyleElement);
-// EXTERNAL MODULE: ../../node_modules/style-loader/dist/runtime/styleTagTransform.js
-var styleTagTransform = __webpack_require__(656);
-var styleTagTransform_default = /*#__PURE__*/__webpack_require__.n(styleTagTransform);
-// EXTERNAL MODULE: ../../node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./packages/editor/src/styles/styles.css
-var styles = __webpack_require__(256);
+;// ./node_modules/style-loader/dist/runtime/injectStylesIntoStyleTag.js
+injectStylesIntoStyleTag_namespaceFn();
+
+function injectStylesIntoStyleTag_default() { return injectStylesIntoStyleTag_default.c || (injectStylesIntoStyleTag_default.c = __webpack_require__.n(injectStylesIntoStyleTag_namespaceFn())); }
+;// ./node_modules/style-loader/dist/runtime/styleDomAPI.js
+styleDomAPI_namespaceFn();
+
+function styleDomAPI_default() { return styleDomAPI_default.c || (styleDomAPI_default.c = __webpack_require__.n(styleDomAPI_namespaceFn())); }
+;// ./node_modules/style-loader/dist/runtime/insertBySelector.js
+insertBySelector_namespaceFn();
+
+function insertBySelector_default() { return insertBySelector_default.c || (insertBySelector_default.c = __webpack_require__.n(insertBySelector_namespaceFn())); }
+;// ./node_modules/style-loader/dist/runtime/setAttributesWithoutAttributes.js
+setAttributesWithoutAttributes_namespaceFn();
+
+function setAttributesWithoutAttributes_default() { return setAttributesWithoutAttributes_default.c || (setAttributesWithoutAttributes_default.c = __webpack_require__.n(setAttributesWithoutAttributes_namespaceFn())); }
+;// ./node_modules/style-loader/dist/runtime/insertStyleElement.js
+insertStyleElement_namespaceFn();
+
+function insertStyleElement_default() { return insertStyleElement_default.c || (insertStyleElement_default.c = __webpack_require__.n(insertStyleElement_namespaceFn())); }
+;// ./node_modules/style-loader/dist/runtime/styleTagTransform.js
+styleTagTransform_namespaceFn();
+
+function styleTagTransform_default() { return styleTagTransform_default.c || (styleTagTransform_default.c = __webpack_require__.n(styleTagTransform_namespaceFn())); }
+// EXTERNAL MODULE: ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./packages/editor/src/styles/styles.css
+var styles = __webpack_require__(425);
 ;// ./packages/editor/src/styles/styles.css
 
       
@@ -4232,15 +4248,15 @@ var styles = __webpack_require__(256);
       
       
 
-var options = {};
+var styles_options = {};
 
-options.styleTagTransform = (styleTagTransform_default());
-options.setAttributes = (setAttributesWithoutAttributes_default());
-options.insert = insertBySelector_default().bind(null, "head");
-options.domAPI = (styleDomAPI_default());
-options.insertStyleElement = (insertStyleElement_default());
+styles_options.styleTagTransform = (styleTagTransform_default()());
+styles_options.setAttributes = (setAttributesWithoutAttributes_default()());
+styles_options.insert = (insertBySelector_default()().bind)(null, "head");
+styles_options.domAPI = (styleDomAPI_default()());
+styles_options.insertStyleElement = (insertStyleElement_default()());
 
-var update = injectStylesIntoStyleTag_default()(styles/* default */.A, options);
+var styles_update = injectStylesIntoStyleTag_default()()(styles/* default */.A, styles_options);
 
 
 

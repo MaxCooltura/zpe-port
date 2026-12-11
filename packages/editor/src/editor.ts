@@ -20,6 +20,9 @@ export type SchemaElement =
 
 export interface SchemaElementBase {
     private?: boolean;
+    // Pole widoczne tylko wtedy, gdy wskazane pola tego samego obiektu mają wartość prawdziwą
+    // (np. "enabled" lub ["enabled", "darknessEnabled"] – wszystkie muszą być spełnione.
+    visibleIf?: string | string[];
     label?: string;
     help?: string;
     helpFile?: string;
@@ -51,6 +54,7 @@ export interface SchemaElementNumber extends SchemaElementBase {
 export interface SchemaElementBoolean extends SchemaElementBase {
     type: "boolean";
     default?: boolean;
+    labelRef?: string;
 }
 
 export interface SchemaElementRef extends SchemaElementBase {

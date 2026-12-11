@@ -92,6 +92,27 @@ module.exports = [
                 ]
             },
             plugins: [
+                {
+                    apply(compiler) {
+                        const { Compilation, sources } = compiler.webpack;
+                        compiler.hooks.thisCompilation.tap("AmdDefineWithoutDeps", (compilation) => {
+                            compilation.hooks.processAssets.tap(
+                                { name: "AmdDefineWithoutDeps", stage: Compilation.PROCESS_ASSETS_STAGE_SUMMARIZE },
+                                () => {
+                                    const asset = compilation.getAsset("editor.js");
+                                    if (!asset) return;
+                                    const code = asset.source.source().toString();
+                                    if (code.startsWith("define([], ")) {
+                                        compilation.updateAsset(
+                                            "editor.js",
+                                            new sources.RawSource("define(" + code.slice("define([], ".length))
+                                        );
+                                    }
+                                }
+                            );
+                        });
+                    }
+                },
                 new CopyWebpackPlugin({
                     patterns: [
                         {

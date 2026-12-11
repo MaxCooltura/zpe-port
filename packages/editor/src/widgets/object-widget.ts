@@ -16,6 +16,7 @@ export class ObjectWidget extends Widget {
     private _data: Record<string, any> | typeof UseDefaultData;
     private _content: DOMNode<"div">;
     private _widgets: Widget[] = [];
+    private _visibilityRules: { widget: Widget; conditions: string[] }[] = [];
 
     constructor(editor: Editor, key: string, schema: SchemaElementObject, data: Record<string, any> | typeof UseDefaultData) {
         super(editor, key);
@@ -93,7 +94,7 @@ export class ObjectWidget extends Widget {
                 }
 
                 const value = this._data !== UseDefaultData ? this._data[key] : (this._schema.properties[key] as SchemaElementBoolean).default || false;
-                childWidget = new BooleanWidget(this._editor, key, prop, value);
+                childWidget = new BooleanWidget(this._editor, key, prop, value, this._data !== UseDefaultData ? this._data : {});
 
                 this._widgets.push(childWidget);
             } else if (prop.type === "object") {
@@ -136,7 +137,37 @@ export class ObjectWidget extends Widget {
                 if (prop.private !== true) {
                     childWidget.mount(this._content);
                 }
+                if (prop.visibleIf !== undefined) {
+                    const conditions = Array.isArray(prop.visibleIf) ? prop.visibleIf : [prop.visibleIf];
+                    this._visibilityRules.push({ widget: childWidget, conditions });
+                }
             }
+        }
+
+        if (this._visibilityRules.length > 0) {
+            this.updateVisibility();
+            // Zmiany w polach obiektu (np. checkbox) wypływają jako zdarzenia input/change.
+            this._content.on("input", () => this.updateVisibility());
+            this._content.on("change", () => this.updateVisibility());
+        }
+    }
+
+    private getFieldValue(key: string): any {
+        const widget = this._widgets.find((w) => w.getKey() === key && !(w instanceof RefWidget));
+        if (widget) {
+            return widget.getValue();
+        }
+        return this._data !== UseDefaultData ? this._data[key] : undefined;
+    }
+
+    private updateVisibility(): void {
+        for (const { widget, conditions } of this._visibilityRules) {
+            const visible = conditions.every((condition) => {
+                const negate = condition.startsWith("!");
+                const value = Boolean(this.getFieldValue(negate ? condition.slice(1) : condition));
+                return negate ? !value : value;
+            });
+            widget.style("display", visible ? "" : "none");
         }
     }
 
